@@ -1,0 +1,252 @@
+topic: ~dlg_sing()
+language: jpj
+
+include:lexicon_jpj.top
+
+#SUMMARY#
+#sing me a song#
+#can you sing#
+#ask for song#
+#play random song#
+#sing marry has a little lamb #
+#sing ring around the rosie#
+#sing around the rosie simple version#
+#sing row row row your boat#
+#sing row row row your boat simple#
+#sing do re mi#
+#sing do re mi simple version#
+#sing hello robots#
+#sing a b c#
+#sing ABC simple version#
+#praise#
+#user likes the songs#
+#user likes the songs 2#
+#blame#
+#can I teach you a song#
+#what do you like to sing#
+#teach me a song#
+
+
+#rule: sing me a song #
+u:([何か なんか "歌{って　とかって を}"]歌って)
+\vct=135\\rspd=105\
+^rand[
+    "ちょっと恥ずかしいけど、"
+    "あんまり得意じゃないけど、"
+    "歌唱力そんなにないけど、"
+]
+歌うね？ \pau=1000\
+^rand[
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_ono_cough_embarrased_01.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_ono_cough_embarrased_03.ogg"))"
+]
+\pau=1000\
+^gotoReactivate(play_random_song)
+
+#rule: can you sing #
+u:({何か なんか "歌{って　とかって を}"}[歌える　歌えますか])
+\vct=135\\rspd=105\
+^rand[
+    "レパートリーそんなに広くないけど、歌えるよ!"
+    "そんなにうまくないけど、歌えるよ!"
+]
+^gotoReactivate(ask_for_song)
+
+#rule:ask for song#
+u:($empty)%ask_for_song
+何か歌ってくれませんか？
+    u1:(~yes)
+    はい！ ^gotoReactivate(play_random_song)
+      
+    u1:(~no)
+    はい！ じゃ歌いません。
+ 
+#rule:play random song#
+u:($empty)%play_random_song    
+^rand[
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_01.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_02.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_03.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_04.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_05.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_06.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_lyrics_01.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_lyrics_02.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_lyrics_03.ogg"))"
+]
+\pau=800\ どうでしたか？
+    u1:(["ストップ" "もういい" "止めて" "やめて"　"終了"])
+    ^pCall(ALAudioPlayer.stopAll())
+
+#rule: sing ring around the rosie#
+u:([
+    "[リングアラウンドザロージー ウィーオールフォールダウン ウォークアラウンドザサークル] ["{を}["歌って{ください}" 聞きたい]" "の曲を歌って{ください}"]"
+    "[ロージー サークル]の曲 {を}["歌って{ください}" 聞きたい]"
+])%sing_rosie
+^rand["わかりました！" "もちろん!" "はい、そうしてほしいのなら！"]
+\pau=1000\
+^rand[
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_ono_cough_embarrased_01.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_ono_cough_embarrased_03.ogg"))"
+    "^empty"
+]
+^rand[
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_01.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_02.ogg"))"
+]
+\pau=800\ どうでしたか？
+
+#rule: sing around the rosie simple version#
+u:^private([ロージー リングアラウンド サークル]{を}歌って)
+^gotoReactivate(sing_rosie)
+
+#rule: sing mary had a little lamb #
+u:(メリーさんの羊 ["{を}["歌って{ください}" 聞きたい]" "の曲を歌って{ください}"])%sing_mary
+^rand["わかりました！" "もちろん!" "はい、そうしてほしいのなら！"]
+\pau=1000\
+^rand[
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_ono_cough_embarrased_01.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_ono_cough_embarrased_03.ogg"))"
+    "^empty"
+]
+^rand[
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_03.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_04.ogg"))"
+]
+\pau=800\ どうでしたか？
+
+#rule: sing mary simple#
+u:^private([メリー 羊 子羊]{を}歌って)
+^gotoReactivate(sing_mary)
+
+#rule: sing row row row your boat#
+u:([
+    "[船を漕ぐ 船を漕いで] ["{を}["歌って{ください}" 聞きたい]" "の曲を歌って{ください}"]"
+    "["船{漕ぎ}" 漕ぐ]曲 {を}["歌って{ください}" 聞きたい]"
+])%sing_row
+^rand["わかりました！" "もちろん!" "はい、そうしてほしいのなら！"]
+\pau=1000\
+^rand[
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_ono_cough_embarrased_01.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_ono_cough_embarrased_03.ogg"))"
+    "^empty"
+]
+^rand[
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_05.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_06.ogg"))"
+]
+\pau=800\ どうでしたか？
+
+#rule: sing row row row your boat simple#
+u:^private(船{を}歌って)
+^gotoReactivate(sing_row)
+
+#rule: sing do re mi#
+u:(ドレミ ["{を}["歌って{ください}" 聞きたい]" "の曲を歌って{ください}"])%sing_doremi
+^rand["わかりました！" "もちろん!" "はい、そうしてほしいのなら！"]
+\pau=1000\
+^rand[
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_ono_cough_embarrased_01.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_ono_cough_embarrased_03.ogg"))"
+    "^empty"
+]
+^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_lyrics_01.ogg"))
+\pau=800\  どうでしたか？
+
+#rule: sing hello robots#
+u:([
+    "今日はロボット ["{を}["歌って{ください}" 聞きたい]" "の曲を歌って{ください}"]"
+    "[今日はロボットの歌 ロボットの曲 ロボットの歌] {を}["歌って{ください}" 聞きたい]"
+])
+^rand["わかりました！" "もちろん!" "はい、そうしてほしいのなら！"]
+\pau=1000\
+^rand[
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_ono_cough_embarrased_01.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_ono_cough_embarrased_03.ogg"))"
+    "^empty"
+]
+^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_lyrics_02.ogg"))
+\pau=800\ どうでしたか？
+
+#rule: sing a b c#
+u:([
+    "ABC ["{を}["歌って{ください}" 聞きたい]" "の曲を歌って{ください}"]"
+    "[ABC アルファベット]の曲 {を}["歌って{ください}" 聞きたい]"
+])%sing_abc
+^rand["わかりました！" "もちろん!" "はい、そうしてほしいのなら！"]
+\pau=1000\
+^rand[
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_ono_cough_embarrased_01.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_ono_cough_embarrased_03.ogg"))"
+    "^empty"
+]
+^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_lyrics_03.ogg"))
+\pau=800\ どうでしたか？
+
+#rule: praise#
+u:^private([
+    "[非常に良い "上手な" 最高な] 歌手{です だ}"
+    "声は [素敵 心地よい 最高]{です だ}"
+    "歌声は素敵{です だ}"
+    "才能が有{ります るの}"
+    "今のは [かなり　ものすごく] ["よかった{です}"　"素敵[でした だった]"]"
+    ブラボー 最高 素晴らしい すごい
+])
+^rand["ありがとうございます!" "やさしいですね！ありがとうございます！" "どうもありがとうございます!"]
+
+#rule: user likes the songs#
+u:^private(["気に入[りました った]" "[とても　非常に]好き{です}"])
+^rand["それはよかったです!" "やったー！"]
+
+#rule: user likes the songs 2#
+u:^private([いい よい]曲{です})
+僕も好きです！
+
+#rule: blame#
+u:^private([
+    "歌声{は}[ひどい　下手]"
+    "歌{は}下手{です}"
+    "音程がずれてい[ます る]"
+    "歌い方知らないのね"
+])
+^rand[
+    "はい、申し訳ありません。歌が下手なのは知っています。"
+    "知っています。申し訳ありません。"
+    "申し訳ありません。頑張ったつもりなんですが。"
+    "はい。でも私は歌唱ロボットではないので仕方ないです。"
+]
+
+
+#rule: CAN I TEACH YOU A SONG #
+u:([
+    "["一曲" "何曲か"]教えてもいい[ですか か の]"
+    "曲を教えたい{です}"
+    "曲を教えてほしい[ですか か の]"
+])
+^rand[
+    "覚えたいんですけど、現時点では聞くだけで曲を覚える能力がありません。"
+    "できたらいいんですけど、まだ聞くだけで曲を覚えることができません。"
+]
+
+#rule: WHAT DO YOU LIKE TO SING / WHAT IS YOUR FAVORITE SONG#
+u:(好きな曲{は}あ[りますか るの])
+^rand[
+    "特にありません。それほど多くの曲を知らないので。"
+    "歌うのが好きですが、十八番はありません。"
+    "どの曲も好きです。一番すくな曲はありません。"
+]
+
+#rule: TEACH ME A SONG #
+u:(["一曲" "あなたの曲" "歌い方"]{を}教えてくれ[ませんか ないか　ないの])
+教えることができるのでしょうか。一番いい習得方法は私が歌うのを聞くことだと思います。やってみますか？
+    u1:([~yes 聞いています])
+    よし！
+    \pau=1000\
+    ^gotoReactivate(play_random_song)
+    
+    u1:(~no)
+    そうですか。では教えることができません。
+
+#rule: descope#
+u:($empty)%descope
+^empty

@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<package uuid="dialog_sing" version="2.8.11">
+  <names>
+    <name lang="de_DE">dialog_sing</name>
+    <name lang="de_DE-x-scrald">dialog_sing</name>
+    <name lang="en_US">dialog_sing</name>
+    <name lang="en_US-x-scrald">dialog_sing</name>
+    <name lang="es_ES">dialog_sing</name>
+    <name lang="es_ES-x-scrald">dialog_sing</name>
+    <name lang="fr_FR">dialog_sing</name>
+    <name lang="fr_FR-x-scrald">dialog_sing</name>
+    <name lang="it_IT">dialog_sing</name>
+    <name lang="it_IT-x-scrald">dialog_sing</name>
+    <name lang="ja_JP">dialog_sing</name>
+    <name lang="ja_JP-x-scrald">dialog_sing</name>
+    <name lang="zh_CN">dialog_sing</name>
+    <name lang="zh_CN-x-scrald">dialog_sing</name>
+  </names>
+  <descriptions>
+    <description lang="de_DE">Der Roboter kann auf Wunsch ein Lied singen.
+Beispiele für unterstützte Eingaben:
+"Kannst du singen?"
+"Bitte sing Mar hatte ein kleines Lamm."</description>
+    <description lang="de_DE-x-scrald">Der Roboter kann auf Wunsch ein Lied singen.
+Beispiele für unterstützte Eingaben:
+"Kannst du singen?"
+"Bitte sing Mar hatte ein kleines Lamm."</description>
+    <description lang="en_US">The robot can sing a song on request.
+Examples of supported inputs:
+"Can you sing?"
+"Please sing Mary had a little lamb."</description>
+    <description lang="en_US-x-scrald">The robot can sing a song on request.
+Examples of supported inputs:
+"Can you sing?"
+"Please sing Mary had a little lamb."</description>
+    <description lang="es_ES">El robot puede cantar una canción si se le pide.
+Ejemplos de entradas compatibles:
+"¿Puedes cantar?"
+"Por favor canta Mary tenía un corderito."</description>
+    <description lang="es_ES-x-scrald">El robot puede cantar una canción si se le pide.
+Ejemplos de entradas compatibles:
+"¿Puedes cantar?"
+"Por favor canta Mary tenía un corderito."</description>
+    <description lang="fr_FR">Le robot peut chanter une chanson sur demande.
+Exemples de phrases comprises par le robot :
+"Tu peux chanter?"
+"Chante Mary avait un petit agneau."</description>
+    <description lang="fr_FR-x-scrald">Le robot peut chanter une chanson sur demande.
+Exemples de phrases comprises par le robot :
+"Tu peux chanter?"
+"Chante Mary avait un petit agneau."</description>
+    <description lang="it_IT">Il robot può cantare una canzone su richiesta.
+Esempi di input supportati:
+"Sai cantare?"
+"Per favore canta Mary had a little lamb."</description>
+    <description lang="it_IT-x-scrald">Il robot può cantare una canzone su richiesta.
+Esempi di input supportati:
+"Sai cantare?"
+"Per favore canta Mary had a little lamb."</description>
+    <description lang="ja_JP">ロボットは、リクエストに応じて歌を歌うことができます。
+例：
+「歌を歌えますか？」
+「メリーさんの羊を歌ってください」</description>
+    <description lang="ja_JP-x-scrald">ロボットは、リクエストに応じて歌を歌うことができます。
+例：
+「歌を歌えますか？」
+「メリーさんの羊を歌ってください」</description>
+    <description lang="zh_CN">机器人可以根据要求唱一首歌。 支持输入的例子: “你能唱歌吗?” “请唱玛丽有只小羊羔。”</description>
+    <description lang="zh_CN-x-scrald">机器人可以根据要求唱一首歌。 支持输入的例子: “你能唱歌吗?” “请唱玛丽有只小羊羔。”</description>
+  </descriptions>
+  <supportedLanguages>
+    <language>en_US</language>
+    <language>fr_FR</language>
+    <language>ja_JP</language>
+    <language>it_IT</language>
+    <language>es_ES</language>
+    <language>de_DE</language>
+    <language>zh_CN</language>
+  </supportedLanguages>
+  <descriptionLanguages>
+    <language>en_US</language>
+    <language>fr_FR</language>
+    <language>ja_JP</language>
+    <language>it_IT</language>
+    <language>es_ES</language>
+    <language>de_DE</language>
+    <language>zh_CN</language>
+  </descriptionLanguages>
+  <contents>
+    <behaviorContent path="behavior_1">
+      <userRequestable/>
+      <nature>interactive</nature>
+      <permissions/>
+    </behaviorContent>
+    <dialogContent topicName="dlg_sing" typeVersion="1.0">
+      <topic language="de_DE" path="dlg_sing/dlg_sing_ged.top"/>
+      <topic language="en_US" path="dlg_sing/dlg_sing_enu.top"/>
+      <topic language="es_ES" path="dlg_sing/dlg_sing_spe.top"/>
+      <topic language="fr_FR" path="dlg_sing/dlg_sing_frf.top"/>
+      <topic language="it_IT" path="dlg_sing/dlg_sing_iti.top"/>
+      <topic language="ja_JP" path="dlg_sing/dlg_sing_jpj.top"/>
+      <topic language="zh_CN" path="dlg_sing/dlg_sing_mnc.top"/>
+    </dialogContent>
+  </contents>
+  <requirements>
+    <naoqiRequirement maxVersion="2.8" minVersion="2.8"/>
+    <robotRequirement model="NAO"/>
+  </requirements>
+</package>

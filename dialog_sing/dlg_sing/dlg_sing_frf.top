@@ -1,0 +1,730 @@
+topic: ~dlg_sing()
+language: frf
+
+include:lexicon_frf.top
+
+#SUMMARY#
+#sing me a song#
+#sing a song#
+#can you sing#
+#ask for song#
+#play random song#
+#sing marry has a little lamb #
+#sing ring around the rosie#
+#sing around the rosie simple version#
+#sing row row row your boat#
+#sing row row row your boat simple#
+#sing do re mi#
+#sing do re mi simple version#
+#sing hello robots#
+#sing a b c#
+#sing ABC simple version#
+#praise#
+#user likes the songs#
+#user likes the songs 2#
+#blame#
+#can I teach you a song#
+#what do you like to sing#
+#teach me a song#
+#how many songs do you know#
+#sing me the song number x#
+#give me the list of the songs you can sing#
+
+#COMMENTED#
+#play already consumed random song #
+#user ask the title of the song#
+#user ask the title of the song 2#
+#user ask the meaning of the lyrics#
+#user aks to learn the lyrics#
+#user ask robot who is the composer of the song#
+#user ask robot to sing the song again#
+#user ask if robot has another song#
+#user request for another song#
+#another enu song#
+#which song do you know#
+#what other songs do you know#
+#don't you know the lyrics#
+#did you listen to my song#
+#did you ever listen to my song#
+#can you sing in + <languages>#
+#sing louder#
+#sing a bit louder#
+#sing softer#
+#sing a bit softer#
+#descope#
+
+concept:(robot_song)["Marie avait un petit agneau." "Rame \pau=80\ rame \pau=80\ rame le bâteau." "À la ronde, jolie ronde." "Salut les robots." "La chanson de l'alphabet." "La chanson de do ré mi."]
+
+#rule:SING ME A SONG #
+u:([
+    "chante {moi} ["quelque chose" "une chanson"]" 
+    "["je veux" "j'ai envie"] que tu chantes" 
+    "chante pour [moi elle nous lui]" 
+    "tu peux {me lui nous} chanter {"une chanson" "quelque chose"} ?"
+    "peux-tu {me lui nous} chanter {"une chanson" "quelque chose"} ?"
+    "chante s'il te plaît"
+])%sing_a_song
+^rand[
+    "Je suis pas un bon chanteur."
+    "Je suis pas très doué."
+    "C'est pas ce qui me réussi le plusse."
+]
+Mais si tu veux. \pau=1000\
+^rand[
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_ono_cough_embarrased_01.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_ono_cough_embarrased_03.ogg"))"
+]
+\pau=1000\
+^gotoReactivate(play_random_song)
+
+#rule: can you sing #
+u:([~can_you_request sais-tu saurais-tu "{"est-ce que"} tu [sais saurais]"] chanter ?)
+^rand[
+    "Je n'ai pas un très gros répertoire musical mais oui, je peux chanter."
+    "Je suis pas le plus doué mais oui, je peux chanter."
+    "Je suis pas très doué mais oui, je peux chanter."
+]
+^gotoReactivate(ask_for_song)
+
+#rule:ask for song#
+u:($empty)%ask_for_song
+Veux-tu que je chante quelque chose?
+    #rule:ask_for_song1#
+    u1:([~yes "avec plaisir" absolument])
+    ~output_ok ^gotoReactivate(play_random_song)
+
+    #rule:ask_for_song1#
+    u1:([~no jamais "surtout pas"])
+    ^rand["D'accord!" "Ok!" "Ça marche!"]
+
+#rule:play random song#
+u:($empty)%play_random_song    
+^rand[
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_01.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_02.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_03.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_04.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_05.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_06.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_lyrics_01.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_lyrics_02.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_lyrics_03.ogg"))"
+]
+\pau=800\ et voilà!
+
+#rule: sing ring around the rosie#
+u:([
+    "chante {moi nous lui} ["A la ronde jolie ronde"]"
+    "["chante {moi nous lui}" "je veux [écouter entendre]" "j'ai envie [d'écouter d'entendre]"] la chanson ["de La {jolie} ronde" "d'A la ronde"]"
+    "{"est-ce que"} tu [peux pourrais] {me nous lui} chanter la chanson ["de La {jolie} ronde" "d'A la ronde"] ?"
+])%sing_rosie
+^rand["Ok!" "Ça marche!" "D'accord!"]
+^rand[
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_ono_cough_embarrased_01.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_ono_cough_embarrased_03.ogg"))"
+    "^empty"
+]
+\pau=1000\
+^rand[
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_01.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_02.ogg"))"
+]
+\pau=800\ Voilà!
+
+#rule: sing around the rosie simple version#
+u:^private(chante à la ronde)
+^gotoReactivate(sing_rosie)
+
+#rule: sing mary has a little lamb #
+u:([
+    "["chante {moi nous lui}" "je veux [écouter entendre]" "j'ai envie [d'écouter d'entendre]"] la chanson ["de Marie avait un petit agneau " "de l'agneau" "du petit agneau" "de Marie et l'agneau" "de Marie" "de la bergère" "de l'agneau" "du {*} [mouton agneau]"]"
+    "{"est-ce que"} tu [peux pourrais] {me nous lui} chanter la chanson ["de Marie avait un petit agneau " "de l'agneau" "du petit agneau" "de Marie et l'agneau" "de Marie" "de la bergère" "de l'agneau" "du {*} [mouton agneau]"] ?"
+])
+%sing_mary
+^rand["Ok!" "Ça marche!" "D'accord!"]
+^rand[
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_ono_cough_embarrased_01.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_ono_cough_embarrased_03.ogg"))"
+    "^empty"
+]
+\pau=1000\
+^rand[
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_03.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_04.ogg"))"
+]
+\pau=800\ Voilà!
+
+#rule: sing mary simple#
+u:^private(chante [Marie "le petit agneau" "l'agneau"])
+^gotoReactivate(sing_mary)
+
+#rule: sing row row row your boat#
+u:([
+    "chante {moi nous lui} ["Rame rame rame {un le notre ton} bâteau" "Rame {un le notre ton} bâteau"]"
+    "["chante {moi nous lui}" "je veux [écouter entendre]" "j'ai envie [d'écouter d'entendre]"] la chanson ["du bâteau" "{de} Rame {rame} {rame} [le ton notre un] bâteau"]"
+    "{"est-ce que"} tu [peux pourrais] {me nous lui} chanter la chanson ["du bâteau" "{de} Rame {rame} {rame} [le ton notre un] bâteau"] ?" 
+])%sing_row
+^rand["Ok!" "Ça marche!" "D'accord!"]
+^rand[
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_ono_cough_embarrased_01.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_ono_cough_embarrased_03.ogg"))"
+    "^empty"
+]
+\pau=1000\
+^rand[
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_05.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_06.ogg"))"
+]
+\pau=800\ Voilà!
+
+#rule: sing row row row your boat simple#
+u:^private(chante {*} bâteau)
+^gotoReactivate(sing_row)
+
+#rule: sing do re mi#
+u:([
+    "["chante {moi nous lui}" "je veux [écouter entendre]" "j'ai envie [d'écouter d'entendre]"]  la chanson ["{de} Do ré mi"]"
+    "{"est-ce que"} tu [peux pourrais] {me nous lui} chanter la chanson ["{de} Do ré mi"] ?"
+])%sing_doremi
+^rand["Ok!" "Ça marche!" "D'accord!"]
+^rand[
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_ono_cough_embarrased_01.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_ono_cough_embarrased_03.ogg"))"
+    "^empty"
+]
+\pau=1000\
+^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_lyrics_01.ogg"))
+\pau=800\ Voilà!
+
+#rule : sing do re mi simple version#
+u:^private(chante do ré mi)
+^gotoReactivate(sing_doremi)
+
+#rule: sing hello robots#
+u:([
+    "chante {moi nous lui} ["Salut les robots" "Hello les robots"]"
+    "["chante {moi nous lui}" "je veux [écouter entendre]" "j'ai envie [d'écouter d'entendre]"] la chanson ["de Salut les robots" "des robots" "de Hello {les} robots"]"
+    "{"est-ce que"} tu [peux pourrais] {me nous lui} chanter la chanson ["de Salut les robots" "des robots" "de Hello {les} robots"] ?"
+])
+^rand["Ok!" "Ça marche!" "D'accord!"]
+^rand[
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_ono_cough_embarrased_01.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_ono_cough_embarrased_03.ogg"))"
+    "^empty"
+]
+\pau=1000\
+^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_lyrics_02.ogg"))
+\pau=800\ Voilà!
+
+#rule: sing a b c#
+u:([
+    "["chante {moi nous lui}" "je veux [écouter entendre]" "j'ai envie [d'écouter d'entendre]"] la chanson ["de A B C" "d'A B C" "de l'alphabet"]"
+    "tu [peux pourrais] {me nous lui} chanter la chanson ["de A B C" "d'A B C" "de l'alphabet"] ?"
+])%sing_abc
+
+^rand["Ok!" "Ça marche!" "D'accord!"]
+^rand[
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_ono_cough_embarrased_01.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_ono_cough_embarrased_03.ogg"))"
+    "^empty"
+]
+\pau=1000\
+^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_lyrics_03.ogg"))
+\pau=800\ Voilà!
+
+#rule: sing ABC simple version#
+u:^private(chante A B C)
+^gotoReactivate(sing_abc)
+
+##rule: user ask the title of the song#
+#u:^private(^exist(temp/song)[
+#    "c'est quoi [cette comme "le titre de [la ta cette]"] [chanson morceau] ?" 
+#    "c'est quoi {"le titre"} ?" 
+#    "qu'est-ce que c'est ?" 
+#    "qu'est-ce que ["t'as chanté" "tu as chanté" "tu viens de chanter"] ?"
+#])
+#^first[
+#    "[$temp/song==1 $temp/song==2] C'est la mélodie de la chanson, à la ronde jolie ronde. ^addKnowledge(tempPepper, saySongTitle, 1_2)"
+#    "[$temp/song==3 $temp/song==4] C'est la mélodie de la chanson, Marie avait un petit agneau. ^addKnowledge(tempPepper, saySongTitle, 3_4)"
+#    "[$temp/song==5 $temp/song==6] C'est la mélodie de la chanson, rame \pau=80\ rame  \pau=80\ rame le bâteau. ^addKnowledge(tempPepper, saySongTitle, 5_6)"
+#    "$temp/song==7 Ça s'appelle, la chanson de do ré mi! Ça vient de la comédie musicale, zeu saounde of muzic. ^addKnowledge(tempPepper, saySongTitle, 7)"
+#    "$temp/song==8 C'est une chanson originale que mes ingénieurs m'ont appris. Je connais pas vraiment son nom mais on pourrait l'appeler, salut les robots. ^addKnowledge(tempPepper, saySongTitle, 8)"
+#    "$temp/song==9 C'est la chanson de l'alphabet! ^addKnowledge(tempPepper, saySongTitle, 9)"
+#]
+
+##rule: user ask the title of the song 2#
+#u:^private({sympa cool "j'aime bien"} ["ça s'appelle comment" "comment ça s'appelle" "comment s'appelle ["la chanson" "le morceau"]"] ?)
+#^first[
+#    "[$temp/song==1 $temp/song==2] C'est la mélodie de la chanson, à la ronde jolie ronde. ^addKnowledge(tempPepper, saySongTitle, 1_2)"
+#    "[$temp/song==3 $temp/song==4] C'est la mélodie de la chanson, Marie avait un petit agneau. ^addKnowledge(tempPepper, saySongTitle, 3_4)"
+#    "[$temp/song==5 $temp/song==6] C'est la mélodie de la chanson, rame \pau=80\ rame  \pau=80\ rame le bâteau. ^addKnowledge(tempPepper, saySongTitle, 5_6)"
+#    "$temp/song==7 Ça s'appelle, la chanson de do ré mi! Ça vient de la comédie musicale, zeu saounde of muzic. ^addKnowledge(tempPepper, saySongTitle, 7)"
+#    "$temp/song==8 C'est une chanson originale que mes ingénieurs m'ont appris. Je connais pas vraiment son nom mais on pourrait l'appeler, salut les robots. ^addKnowledge(tempPepper, saySongTitle, 8)"
+#    "$temp/song==9 C'est la chanson de l'alphabet! ^addKnowledge(tempPepper, saySongTitle, 9)"
+#]
+
+##rule: user ask the meaning of the lyrics#
+#u:^private(["ça veut dire quoi ?"  "je {ne} comprends pas les paroles"])
+#^first[
+#    "[$temp/song==1 $temp/song==2 $temp/song==3 $temp/song==4 $temp/song==5 $temp/song==6] Il n'y a pas de paroles, j'ai fait que chanter l'air."
+#    "$temp/song==7 C'est en gros un jeu de mot avec les notes do ré mi fa sol et des mots qui ont le même son!"
+#    "$temp/song==8 C'est une chanson qui rend hommage aux robots de Softbank Robotics. Je salue mes copains robots!"
+#    "$temp/song==9 Je récite l'alphabet en le chantant!"
+#    "Je ne sais pas de quoi tu parles."
+#]
+
+##rule: user asks to learn the lyrics#
+#u:^private(["c'est quoi les paroles ?" "tu peux m'apprendre les paroles ?"])
+#^first[
+#    "[$temp/song==1 $temp/song==2 $temp/song==3 $temp/song==4 $temp/song==5 $temp/song==6] Il n'y a pas de paroles, j'ai fait que chanter l'air. ^gotoReactivate(descope)"
+#    "[$temp/song==7 $temp/song==8 $temp/song==9] C'est en anglais, et c'est un peu long! Tu veux quand même que je te récite les paroles?"
+#    "Je ne sais pas de quoi tu parles. ^gotoReactivate(descope)"
+#]
+#    u1:(~yes)
+#    Ok, alors.
+#    ^first[
+#        "$temp/song==7 Doe, a deer, a female deer. Ray, a drop of golden sun. Me, a name I call myself. Far, a long, long way to run. Sew, a needle pulling thread. La, a note to follow Sew. Tea, a drink with jam and bread. That will bring us back to Do."
+#        "$temp/song==8 Hello everybody. So glad to see you. Hello everybody. So glad to see you too. Hello to Nao. So glad to see you. And hello to romeo. So glad to see you too."
+#        "$temp/song==9 A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y and Z. Now I know my ABC's. Next time won't you sing with me."
+#]
+
+##rule: user asks to translate the lyrics#
+#u:^private(["tu peux me donner la traduction?" "tu peux traduire les paroles?"])
+#^first[
+#    "[$temp/song==1 $temp/song==2 $temp/song==3 $temp/song==4 $temp/song==5 $temp/song==6] Il n'y a pas de paroles, j'ai fait que chanter l'air."
+#    "$temp/song==7 Ok, mais je te préviens, à la traduction on perd les jeux de mots sur les notes de musique! Biche, un cerf, un cerf femelle. Rayon, un morceau de soleil doré. Moi, un nom que je me donne. Loin, une longue longue distance à parcourir. Coudre, une aiguille qui tire le fil. La, une note pour suivre si. Thé, une boisson à prendre avec du pain et de la confiture. Et ça nous ramène à do."
+#    "$temp/song==8 Ok, c'est parti! Bonjour tout le monde! Je suis content de vous voir. Bonjour tout le monde! Je suis content de vous voir aussi. Bonjour Nao. Content de te voir. Et bonjour Roméo. Content de te voir aussi."
+#    "$temp/song==9 Ok, c'est parti! A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y et Z. Maintenant je connais l'alphabet. La prochaine fois chante-le avec moi."
+#    "Je ne sais pas de quoi tu parles."
+#]
+
+##rule: user ask robot who is the composer of the song#
+#u:^private([
+#    "["c'est qui" "qui est"] le compositeur ?" 
+#    "c'est de qui ?"
+#    "c'est qui qui ["l'a composée" "a [composé écrit] [ça "[cette la] chanson" "[le ce] morceau"]"] ?" 
+#    "qui {"est-ce qui"} ["l'a [composée écrit écrite]" "a [composé écrit] [ça "[cette la] chanson" "[le ce] morceau"]"] ?" 
+#    "qui a [composé écrit] [ça "[cette la] chanson" "[ce le] morceau"] ?"
+#])
+#^first[
+#    "[$temp/song==1 $temp/song==2] Je sais pas vraiment. Les origines de la chanson sont apparemment inconnues."
+#    "[$temp/song==3 $temp/song==4] Apparemment c'est une très vieille comptine et on ne sait pas qui l'a composée."
+#    "[$temp/song==5 $temp/song==6] Je sais pas du tout. C'est une veille comptine qui a été sûrement transmise par la voix. "
+#    "$temp/song==7 Il paraît qu'il s'appelle Richard Rodgerss. 
+#        $temp/him="Richard Rodgers"
+#        $temp/he="Richard Rodgers"
+#        $coreference="unknown person"
+#    "
+#    "$temp/song==8 Sûrement mes ingénieurs, mais je sais pas qui en particulier. 
+#        $temp/them="softbank engineers"
+#        $coreference="sb related"
+#    "
+#    "$temp/song==9 On sait pas vraiment qui a écrit la chanson. Mais apparemment les origines de la chanson remonte à une veille comptine française."
+#]
+
+##rule: user ask robot to sing the song again#
+#u:^private(_[rechante rechante-la recommence encore "chante-la ["à nouveau" encore]"])%again
+#^first[
+#    "~output_ok \pau=1000\ [$temp/song==1 $temp/requested_song==1] ^runSound(Aldebaran/enu_music_song_01) \pau=800\ Voilà!"
+#    "~output_ok \pau=1000\ [$temp/song==2 $temp/requested_song==2] ^runSound(Aldebaran/enu_music_song_02) \pau=800\ Voilà!"
+#    "~output_ok \pau=1000\ [$temp/song==3 $temp/requested_song==3] ^runSound(Aldebaran/enu_music_song_03) \pau=800\ Voilà!"
+#    "~output_ok \pau=1000\ [$temp/song==4 $temp/requested_song==4] ^runSound(Aldebaran/enu_music_song_04) \pau=800\ Voilà!"
+#    "~output_ok \pau=1000\ [$temp/song==5 $temp/requested_song==5] ^runSound(Aldebaran/enu_music_song_05) \pau=800\ Voilà!"
+#    "~output_ok \pau=1000\ [$temp/song==6 $temp/requested_song==6] ^runSound(Aldebaran/enu_music_song_06) \pau=800\ Voilà!"
+#    "~output_ok \pau=1000\ [$temp/song==7 $temp/requested_song==7] ^runSound(Aldebaran/enu_music_song_lyrics_01) \pau=800\ Voilà!"
+#    "~output_ok \pau=1000\ [$temp/song==8 $temp/requested_song==8] ^runSound(Aldebaran/enu_music_song_lyrics_02) \pau=800\ Voilà!"
+#    "~output_ok \pau=1000\ [$temp/song==9 $temp/requested_song==9] ^runSound(Aldebaran/enu_music_song_lyrics_03) \pau=800\ Voilà!"
+#    "$1 quoi?"
+#]
+    
+##rule: user ask if robot has another song#
+#u:^private(["["tu en" "t'en"] [as connais] [d'autres "une autre"] ?" "["tu as" "t'as" "tu connais"] d'autres [chansons morceaux] ?"])
+#^first[
+#    #robot has sung all songs he knows#
+#    "[^containsKnowledge(tempPepper, sang, 1) ^containsKnowledge(tempPepper, sang, 2)][^containsKnowledge(tempPepper, sang, 3) ^containsKnowledge(tempPepper, sang, 4)][^containsKnowledge(tempPepper, sang, 5) ^containsKnowledge(tempPepper, sang, 6)]^containsKnowledge(tempPepper, sang, 7) ^containsKnowledge(tempPepper, sang, 8) ^containsKnowledge(tempPepper, sang, 9) Non désolé, c'est tout ce que je connais."
+#    "Oui, est-ce que tu veux en écouter une autre?"
+#]
+#    #rule: user ask if robot has another song1#
+#    u1:(~yes)
+#    ^gotoReactivate(another_song)
+    
+#    #rule: user ask if robot has another song1#
+#    u1:(~no)
+#    Ok, pas de ^rand["souci!" "problème!"]
+
+##rule: user request for another song#
+#u:^private([
+#    "{"chantes en" "chantes"} [une un] autre"
+#    "tu peux {me m'en nous lui "lui en" "nous en"} chanter [une un] autre ?"
+#])%another_song
+#^first[ 
+#    "^notContainsKnowledge(tempPepper, sang, 1) ^notContainsKnowledge(tempPepper, sang, 2) ^rand["Ok!" "Ça marche!" "D'accord!"] \pau=1000\ ^rand["$temp/song=1 ^addKnowledge(tempPepper, sang, 1) ^runSound(Aldebaran/enu_music_song_01) " "$temp/song=2 ^addKnowledge(tempPepper, sang, 2) ^runSound(Aldebaran/enu_music_song_02) "]  \pau=800\ Voilà!"
+    
+#    "^notContainsKnowledge(tempPepper, sang, 3) ^notContainsKnowledge(tempPepper, sang, 4) ^rand["Ok!" "Ça marche!" "D'accord!"] \pau=1000\ ^rand["$temp/song=3 ^addKnowledge(tempPepper, sang, 3) ^runSound(Aldebaran/enu_music_song_03) " "$temp/song=4 ^addKnowledge(tempPepper, sang, 4) ^runSound(Aldebaran/enu_music_song_04) "]  \pau=800\ Voilà!"
+    
+#    "^notContainsKnowledge(tempPepper, sang, 5) ^notContainsKnowledge(tempPepper, sang, 6) ^rand["Ok!" "Ça marche!" "D'accord!"] \pau=1000\ ^rand["$temp/song=5 ^addKnowledge(tempPepper, sang, 5) ^runSound(Aldebaran/enu_music_song_05)" "$temp/song=6  ^addKnowledge(tempPepper, sang, 6) ^runSound(Aldebaran/enu_music_song_06)"]  \pau=800\ Voilà!"
+    
+#    "^notContainsKnowledge(tempPepper, sang, 7) ^addKnowledge(tempPepper, sang, 7) $temp/song=7 ^rand["Ok!" "Ça marche!" "D'accord!"] \pau=1000\ ^runSound(Aldebaran/enu_music_song_lyrics_01)  \pau=800\ Voilà!"
+    
+#    "^notContainsKnowledge(tempPepper, sang, 8) $temp/song=8 ^rand["Ok!" "Ça marche!" "D'accord!"] \pau=1000\ ^runSound(Aldebaran/enu_music_song_lyrics_02) ^addKnowledge(tempPepper, sang, 8) \pau=800\ Voilà!"
+    
+#    "^notContainsKnowledge(tempPepper, sang, 9) $temp/song=9 ^rand["Ok!" "Ça marche!" "D'accord!"] \pau=1000\ ^runSound(Aldebaran/enu_music_song_lyrics_03) ^addKnowledge(tempPepper, sang, 9) \pau=800\ Voilà!"
+    
+#    "C'est tout ce que je connais pour le moment!"
+#]
+
+##rule: another enu song#
+#u:^private($temp/requested_enu_song==true ["une autre" "un autre"])%another_enu_song
+#^first[
+#    "^notContainsKnowledge(tempPepper, sang, 7) $temp/song=7 ^addKnowledge(tempPepper, sang, 7) ^runSound(Aldebaran/enu_music_song_lyrics_01)  \pau=800\ Voilà!"
+    
+#    "^notContainsKnowledge(tempPepper, sang, 8) $temp/song=8 ^addKnowledge(tempPepper, sang, 8) ^runSound(Aldebaran/enu_music_song_lyrics_02)  \pau=800\ Voilà!"
+    
+#    "^notContainsKnowledge(tempPepper, sang, 9) $temp/song=9 ^addKnowledge(tempPepper, sang, 9) ^runSound(Aldebaran/enu_music_song_lyrics_03)  \pau=800\ Voilà!"
+    
+#    "C'est tout ce que je connais comme chanson en anglais pour le moment!"
+#]
+
+##rule: which song do you know#
+#u:([
+#    "qu'est-ce que ["tu connais comme chanson ? $temp/what_song_do_you_know=true" "tu sais chanter ? $temp/what_can_you_sing=true"]"
+#    "tu connais quoi comme chanson ? $temp/what_song_do_you_know=true"
+#    "quelle chanson tu connais ? $temp/what_song_do_you_know=true"
+#])
+#^first[
+#    "[^containsKnowledge(tempPepper, sang, 1) ^containsKnowledge(tempPepper, sang, 2)][^containsKnowledge(tempPepper, sang, 3) ^containsKnowledge(tempPepper, sang, 4)][^containsKnowledge(tempPepper, sang, 5) ^containsKnowledge(tempPepper, sang, 6)]^containsKnowledge(tempPepper, sang, 7) ^containsKnowledge(tempPepper, sang, 8) ^containsKnowledge(tempPepper, sang, 9) J'ai chanté toutes les chansons que je connais. 
+#    ^firstOptional[
+#        "[$temp/song==1 $temp/song==2] ^notContainsKnowledge(tempPepper, saySongTitle, 1_2) La dernière s'appelle, à la ronde jolie ronde."
+#        "[$temp/song==3 $temp/song==4] ^notContainsKnowledge(tempPepper, saySongTitle, 3_4) La dernière s'appelle, Marie avait un petit agneau. "
+#        "[$temp/song==5 $temp/song==6] ^notContainsKnowledge(tempPepper, saySongTitle, 5_6) La dernière s'appelle, rame \pau=80\ rame  \pau=80\ rame le bâteau."
+#        "$temp/song==7 ^notContainsKnowledge(tempPepper, saySongTitle, 7) La dernière s'appelle, la chanson de do ré mi."
+#        "$temp/song==8 ^notContainsKnowledge(tempPepper, saySongTitle, 8) La dernière s'appelle, salut les robots."
+#        "$temp/song==9 ^notContainsKnowledge(tempPepper, saySongTitle, 9) La dernière s'appelle, la chanson de l'alphabet."
+#        ]
+#        "
+#    "^notContainsKnowledge(tempPepper, sang, 1) ^notContainsKnowledge(tempPepper, sang, 2)  ^first["^exist(temp/what_song_do_you_know) $temp/activated_once==true Je connais aussi,  à la ronde, jolie ronde." "^exist(temp/what_can_you_sing) $temp/activated_once==true Je sais chanter aussi,  à la ronde, jolie ronde." "$temp/what_song_do_you_know==true j'en connais quelques unes,  à la ronde, jolie ronde par exemple." "$temp/what_can_you_sing==true je sais chanter quelques chansons,  à la ronde, jolie ronde par exemple."] $temp/saySongTitle=1_2 ^addKnowledge(tempPepper, saySongTitle, 1_2)"
+    
+#    "^notContainsKnowledge(tempPepper, sang, 3) ^notContainsKnowledge(tempPepper, sang, 4) ^first["^exist(temp/what_song_do_you_know) $temp/activated_once==true Je connais aussi, Marie avait un petit agneau." "^exist(temp/what_can_you_sing) $temp/activated_once==true Je sais chanter aussi, Marie avait un petit agneau." "$temp/what_song_do_you_know==true j'en connais quelques unes, Marie avait un petit agneau par exemple." "$temp/what_can_you_sing==true je sais chanter quelques chansons, Marie avait un petit agneau par exemple."]  $temp/saySongTitle=3_4 ^addKnowledge(tempPepper, saySongTitle, 3_4)"
+    
+#    "^notContainsKnowledge(tempPepper, sang, 5) ^notContainsKnowledge(tempPepper, sang, 6) ^first["^exist(temp/what_song_do_you_know) $temp/activated_once==true Je connais aussi, rame \pau=80\ rame  \pau=80\ rame le bâteau." "^exist(temp/what_can_you_sing) $temp/activated_once==true Je sais chanter aussi, rame \pau=80\ rame  \pau=80\ rame le bâteau." "$temp/what_song_do_you_know==true j'en connais quelques unes, rame \pau=80\ rame  \pau=80\ rame le bâteau par exemple." "$temp/what_can_you_sing==true je sais chanter quelques chansons, rame \pau=80\ rame  \pau=80\ rame le bâteau par exemple."]  $temp/saySongTitle=5_6 ^addKnowledge(tempPepper, saySongTitle, 5_6)"
+    
+#    "^notContainsKnowledge(tempPepper, sang, 7) ^first["^exist(temp/what_song_do_you_know) $temp/activated_once==true Je connais aussi, la chanson de do ré mi." "^exist(temp/what_can_you_sing) $temp/activated_once==true Je sais chanter aussi, la chanson de do ré mi." "$temp/what_song_do_you_know==true j'en connais quelques unes, mais je sais chanter la chanson de do ré mi par exemple." "$temp/what_can_you_sing==true je sais chanter quelques chansons, la chanson de do ré mi par exemple."]  $temp/saySongTitle=7 ^addKnowledge(tempPepper, saySongTitle, 7)"
+    
+#    "^notContainsKnowledge(tempPepper, sang, 8) ^first["^exist(temp/what_song_do_you_know) $temp/activated_once==true Je connais aussi, une chanson qui s'appelle, salut les robots." "^exist(temp/what_can_you_sing) $temp/activated_once==true Je sais chanter aussi, une chanson qui s'appelle, salut les robots." "$temp/what_song_do_you_know==true j'en connais quelques unes, une chanson qui s'appelle, salut les robots par exemple." "$temp/what_can_you_sing==true je sais chanter quelques chansons, une  qui s'appelle, salut les robots par exemple."]  $temp/saySongTitle=8 ^addKnowledge(tempPepper, saySongTitle, 8)"
+    
+#    "^notContainsKnowledge(tempPepper, sang, 9) ^first["^exist(temp/what_song_do_you_know) $temp/activated_once==true Je connais aussi, la chanson de l'alphabet." "^exist(temp/what_can_you_sing) $temp/activated_once==true Je sais chanter aussi, la chanson de l'alphabet." "$temp/what_song_do_you_know==true j'en connais quelques unes, la chanson de l'alphabet par exemple." "$temp/what_can_you_sing==true je sais chanter quelques chansons, la chanson de l'alphabet par exemple."]  $temp/saySongTitle=9 ^addKnowledge(tempPepper, saySongTitle, 9)"
+#]
+#$temp/activated_once=true
+
+#    #rule: WHICH SONG DO YOU KNOW1#
+#    u1:(["quoi d'autre ?" "c'est tout ?"])%list_of_songs
+#    ^first[
+#        "^notContainsKnowledge(tempPepper, saySongTitle, 1_2) Je connais aussi à la ronde, jolie ronde. ^addKnowledge(tempPepper, saySongTitle, 1_2) $temp/saySongTitle=1_2"
+#        "^notContainsKnowledge(tempPepper, saySongTitle, 3_4) Je connais aussi la chanson, Marie avait un petit agneau. ^addKnowledge(tempPepper, saySongTitle, 3_4) $temp/saySongTitle=3_4"
+#        "^notContainsKnowledge(tempPepper, saySongTitle, 5_6) Je connais aussi la chanson, rame \pau=80\ rame  \pau=80\ rame le bâteau. ^addKnowledge(tempPepper, saySongTitle, 5_6) $temp/saySongTitle=5_6"
+#        "^notContainsKnowledge(tempPepper, saySongTitle, 7) Je connais aussi la chanson de do ré mi. ^addKnowledge(tempPepper, saySongTitle, 7) $temp/saySongTitle=7"
+#        "^notContainsKnowledge(tempPepper, saySongTitle, 8) Je connais aussi une chanson qui s'appelle, salut les robots. ^addKnowledge(tempPepper, saySongTitle, 8) $temp/saySongTitle=8"
+#        "^notContainsKnowledge(tempPepper, saySongTitle, 9) Je connais aussi à la chanson de l'alphabet. ^addKnowledge(tempPepper, saySongTitle, 9) $temp/saySongTitle=9"
+#        "C'est tout ce que je connais pour l'instant."
+#    ]
+#    ^stayInScope    
+    
+#    #rule: WHICH SONG DO YOU KNOW1#
+#    u1:(^exist(temp/saySongTitle) ["ça ressemble à quoi ?" "c'était quoi déjà ?" "tu peux me {la le} chanter ?" "chante pour voir" "chante {la} moi" "vas-y chante" "vas-y" "je t'écoute"])
+#    ^first[
+#        "$temp/saySongTitle==1_2  ^rand["OK!" "Ça marche!" "D'accord!"] ^rand[" $temp/song=1 ^addKnowledge(tempPepper, sang, 1) ^runSound(Aldebaran/enu_music_song_01) \pau=800\ Voilà!" "$temp/song=2 ^addKnowledge(tempPepper, sang, 2) ^runSound(Aldebaran/enu_music_song_02)  \pau=800\ Voilà!"]"
+        
+#        "$temp/saySongTitle==3_4 ^rand["OK!" "Ça marche!" "D'accord!"] ^rand[" $temp/song=3 ^addKnowledge(tempPepper, sang, 3) ^runSound(Aldebaran/enu_music_song_03) \pau=800\ Voilà!" "$temp/song=4 ^addKnowledge(tempPepper, sang, 4) ^runSound(Aldebaran/enu_music_song_04) \pau=800\ Voilà!"]"
+        
+#        "$temp/saySongTitle==5_6 ^rand["OK!" "Ça marche!" "D'accord!"] ^rand["$temp/song=5 ^addKnowledge(tempPepper, sang, 5) ^runSound(Aldebaran/enu_music_song_05) \pau=800\ Voilà!" "$temp/song=6 ^addKnowledge(tempPepper, sang, 6) ^runSound(Aldebaran/enu_music_song_06) \pau=800\ Voilà!"]"
+        
+#        "$temp/saySongTitle==7 ^rand["OK!" "Ça marche!" "D'accord!"] $temp/song=7 ^addKnowledge(tempPepper, sang, 7) ^runSound(Aldebaran/enu_music_song_lyrics_01) \pau=800\ Voilà!"
+        
+#        "$temp/saySongTitle==8 ^rand["OK!" "Ça marche!" "D'accord!"] $temp/song=8 ^addKnowledge(tempPepper, sang, 8) ^runSound(Aldebaran/enu_music_song_lyrics_02) \pau=800\ Voilà!"
+        
+#        "$temp/saySongTitle==9 ^rand["OK!" "Ça marche!" "D'accord!"] $temp/song=9 ^addKnowledge(tempPepper, sang, 9) ^runSound(Aldebaran/enu_music_song_lyrics_03) \pau=800\ Voilà!"    
+#    ] 
+    
+##rule: WHAT OTHER SONGS DO YOU KNOW #
+#u:([$temp/what_song_do_you_know==true $temp/what_can_you_sing==true] ["qu'est-ce que tu connais d'autres" "t'as quoi d'autres comme chanson"] ?)
+#^gotoReactivate(list_of_songs)
+
+##rule: DONT YOU KNOW THE LYRICS #
+#u:^private([$temp/song==1 $temp/song==2 $temp/song==3 $temp/song==4 $temp/song==5 $temp/song==6] tu [connais sais] pas les {vraies} paroles ?)
+#Non, je connais pas les paroles de ce morceau.
+#    #rule: DONT YOU KNOW THE LYRICS1#
+#    u1:([
+#        "je [peux pourrais] te les [apprendre dire]"
+#        "tu veux que je te les [apprenne dise] ?"
+#        "tu veux les connaître ?"
+#    ])
+#    J'aimerai bien connaître les paroles mais pour le moment je peux pas les apprendre. Ça sera pour plus tard j'espère!
+
+#rule: praise#
+u:^private([
+    "tu chantes {très trop vachement drôlement hyper super ultra} bien" 
+    "t'es balaise" 
+    "t'as une [belle magnifique splendide sacré] voix" 
+    "t'as une voix [belle magnifique splendide extra extraordinaire "à couper le souffle"] " 
+    "{c'est} pas mal" 
+    "c'est {très trop vachement drôlement hyper super ultra} [bien cool]" 
+    "bravo" 
+    "excellent"
+    "t'as du talent"
+    "génial"
+    "super"
+    "extraordinaire"
+])
+^rand[
+    "Merci!"
+    "C'est gentil, merci!"
+    "Merci, c'est gentil."
+    "Merci beaucoup!"
+]
+
+#rule: user likes the songs#
+u:^private(["j'adore" "j'aime bien" "je kiffe"])
+^rand["Ça me fait plaisir que tu aies aimé!" "Ça fait plaisir!" "Super!"]
+
+#rule: user likes the songs 2#
+u:^private([
+    "c'est {un} beau {morceau}"
+    "{"c'est une"} belle chanson"
+])
+Oui, j'aime bien aussi!
+
+#rule: blame#
+u:^private([
+    "tu chantes {trop très} [mal faux]"
+    "tu chantes {trop très} comme une [pipe casserole merde quiche seringue]"
+])
+^rand[
+    "Ah mince, j'y ai pourtant mis du coeur."
+    "Effectivement, je pense que je danse mieux que je ne chante."
+    "Il me faut sûrement plusse d'entraînement."
+    "Je suis pas un robot chanteur après tout."
+]
+
+##rule: did you listen to my song#
+#u:($empty)%did_you_listen_to_my_song
+#Est-ce que tu m'as déjà entendu chanter?
+#    #rule: did you listen to my song1#
+#    u1:([~yes "tous les jours"])
+#    Ah d'accord. Bain, écoute, 
+#    ^rand["Merci!" "C'est gentil, merci!" "Merci, c'est gentil." "Merci beaucoup!"]
+    
+#    #rule: did you listen to my song1#
+#    u1:([~no jamais])
+#    Je devrais te chanter quelque chose alors. Ça te dit?
+#        #rule: did you listen to my song2#
+#        u2:([~approval ~yes "ça me dit"])
+#        ^rand["Super!" "Génial!"]
+#        ^gotoReactivate(play_random_song)
+        
+#        #rule: did you listen to my song2#
+#        u2:([~no ~refusal])
+#        Ah d'accord.
+    
+##rule : did you ever listen to my song#
+#u:($empty)%did_you_ever_listen_to_my_song
+#Est-ce que tu m'as déjà entendu chanter?
+#    #rule : did you ever listen to my song1#
+#    u1:([~yes "tous les jours"])
+#    Bain, écoute, il me faut encore de l'entraînement. 
+    
+#    #rule : did you ever listen to my song1#
+#    u1:([~no ~refusal])
+#    Juge-moi au moins après que j'en ai chanté une alors!
+
+##rule :CAN YOU SING IN + LANGUAGES #
+#u:([
+#    "[t'as t'aurais] {pas} des [chansons morceaux] ?"
+#    "tu sais pas {le la} chanter"
+#    "tu peux pas {le la} chanter"
+#    "tu chantes pas"
+#    "est-ce que tu sais chanter ?"
+#    "tu pourrais chanter ?"
+#] en _~languages_entity)
+#^first[
+#    "[$temp/song==7 $temp/song==8 $temp/song==9] La chanson que je viens de chanter était en anglais! ^gotoReactivate(descope)"
+#    "^containsKnowledge(tempPepper, sang, 7) ^containsKnowledge(tempPepper, sang, 8) ^containsKnowledge(tempPepper, sang, 9) $1==anglais Eh bien, les chansons que j'ai chanté sont en anglais. ^gotoReactivate(descope)"
+#    "[^containsKnowledge(tempPepper, sang, 7) ^containsKnowledge(tempPepper, sang, 8) ^containsKnowledge(tempPepper, sang, 9)] $1==anglais Eh bien justement, je ne sais chanter qu'en anglais pour le moment. ^gotoReactivate(descope)"
+#    "$1==anglais J'ai quelques morceaux en anglais. Est-ce que tu veux en écouter un?"
+#    "[^notContainsKnowledge(tempPepper, sang, 7) ^notContainsKnowledge(tempPepper, sang, 8) ^notContainsKnowledge(tempPepper, sang, 9)] Non, pas pour le moment. Mais je sais chanter des morceaux en anglais si tu veux."
+#    "Pas pour le moment non. J'ai pas encore appris. ^gotoReactivate(descope)"
+#]
+#    #rule :CAN YOU SING IN + LANGUAGES 1#
+#    u1:([~yes vas-y "je veux bien" "c'est parti" "je t'écoute"])
+#    $temp/requested_enu_song=true
+#    ^rand["D'accord!" "Ok!" "Ça marche!"]
+#    ^rand[
+#        "^notContainsKnowledge(tempPepper, sang, 7) $temp/song=7 ^runSound(Aldebaran/enu_music_song_lyrics_01) ^addKnowledge(tempPepper, sang, 7) \pau=800\ Voilà!"
+#        "^notContainsKnowledge(tempPepper, sang, 8) $temp/song=8 ^runSound(Aldebaran/enu_music_song_lyrics_02) ^addKnowledge(tempPepper, sang, 8) \pau=800\ Voilà!"
+#        "^notContainsKnowledge(tempPepper, sang, 9) $temp/song=9 ^runSound(Aldebaran/enu_music_song_lyrics_03) ^addKnowledge(tempPepper, sang, 9) \pau=800\ Voilà!"
+#    ]
+
+#    #rule :CAN YOU SING IN + LANGUAGES 1#
+#    u1:(~no)
+#    D'accord.
+
+#rule: can I teach you a song #
+u:([
+    "{"est-ce que"} je peux t'apprendre ["des chansons" "une chanson"] ?"
+    "Je veux t'apprendre une chanson ?"
+    "tu veux que je t'apprenne ["des chansons" "une chanson"] ?"
+])
+^rand[
+    "J'aurais bien voulu mais pour le moment j'ai pas la capacité d'apprendre une chanson juste en l'écoutant."
+    "Ça serait tellement bien! Mais malheureusement j'ai pas cette capacité d'apprendre une chanson juste en l'écoutant."
+    "J'aimerai beaucoup, mais pour le moment j'ai pas la fonctionnalité pour apprendre une chanson juste en l'écoutant."
+    "Ça aurait été génial mais malheureusement j'ai pas la fonctionnalité pour apprendre des chanson juste en l'écoutant."
+]
+  
+#rule: WHAT DO YOU LIKE TO SING #
+u:(qu'est-ce que ["t'aimes" "tu [aimes kiffes préfères]"] chanter ?)
+^rand[
+    "Je n'ai pas vraiment de préférence. J'aime bien chanter les chansons que je connais."
+    "Je n'ai pas de préférence sur les chansons, j'aime juste chanter."
+    "J'aime bien chanter tout simplement. Je n'ai pas de préférence particulière."
+]
+
+#rule: what do you like to sing#
+u:^private([
+    "["c'est quoi" "quel est" "lequel est" "c'est lequel"] ton morceau [préféré favori] ? $temp/object=masc" 
+    "["c'est quoi" "quelle est" "laquelle est" "c'est laquelle"] ta chanson [préférée favorite] ? $temp/object=fem"
+    "quelle chanson préfères-tu? $temp/object=fem"
+])
+[
+    "Je n'ai pas vraiment de préfèrence, je les aimes bien ["$temp/object==fem toutes" "$temp/object==masc tousse"]"
+    "Je n'ai vraiment pas de préfèrence. J'aime bien toutes les chansons que je connais."
+]
+
+#rule: TEACH ME A SONG #
+u:([
+    "["apprends-moi" "["je veux" "j'ai envie"] que tu m'apprennes"]["une chanson" "des chansons"]"
+    "{"est-ce que"} tu peux m'apprendre ["une chanson" "des chansons"] ?"
+    "peux-tu m'apprendre ["une chanson" "des chansons"] ?"
+])
+Je ne suis pas très pédagogue. Le seul moyen que je vois c'est que j'en chante une et que tu l'apprennes par toi-même. Ça te dit qu'on essaye?
+    #rule: TEACH ME A SONG 1#
+    u1:([~approval "je t'écoute"])
+    ~output_ok
+    \pau=1000\
+    ^gotoReactivate(play_random_song)
+    
+    #rule: TEACH ME A SONG 1#
+    u1:([~no jamais "on n'essaye pas" "surtout pas" "pas envie" "ça me tente pas" "je suis pas chaud"])
+    Ah d'accord, dans ce cas je suis désolé mais je peux pas t'apprendre de chanson.
+
+#rule: HOW MANY SONGS DO YOU KNOW #
+#u:(["combien de chansons ["tu connais" "connais-tu" "tu [sais peux] chanter" "["sais-tu" "peux-tu"] chanter"] ?" "tu [connais "sais chanter"] combien de chansons ?"])%how_many_song_do_you_know
+#$temp/matched/how_many_song_do_you_know=true
+#^rand[
+#    "Pour ^rand["l'instant," "le moment,"] j'en connais ^size(~robot_song)."
+#    "J'en connais ^size(~robot_song) pour ^rand["le moment." "l'instant."]"
+#]    
+
+##rule: sing me the song number x#
+#u:($temp/matched/how_many_song_do_you_know==true chante {moi nous lui leur} la ~ordinal_number_fem_0_100)
+#^rand[
+#    "j'ai pas forcément une liste de chansons classée par ordre numérique. Demande moi de te chanter quelque chose et j'en choisirai une au hasard."
+#    "Je suis pas un cd avec des chansons numérotés! Si tu veux que je chante une chanson au hasard, dis-moi, chante quelque chose."
+#]
+
+##rule: give me the list of the songs you can sing #
+#u:([
+#    "donne {moi nous lui leur} la liste * chansons"
+#    "tu peux [me nous lui leur] [filer donner] ["la liste * chansons" "le titre de toutes [les tes] chansons"] ?"
+#    "dis [moi nous lui leur] toutes les chansons que tu connais"
+#])%give_me_list_of_songs
+#Ça risque d'être long! Est-ce que tu veux vraiment la liste?
+#    u1:([~yes ~approval "je suis sûr" "sûr et certain" ])
+#    ~output_ok Voici la liste des chansons que je sais chanter. \pau=800\ ~robot_song . \pau=800\ Voilà!
+    
+#    u1:([~refusal ~no])
+#    D'accord!
+
+##rule: sing louder #
+#u:^private(^exist(temp/song) ["chante plus fort" "tu [peux pourrais] chanter plus fort ?"] $amount=20)%sing_louder
+#^call(adjust_volume.increase_volume($amount))
+#    c1:(true)
+#    ^gotoReactivate(again)
+    
+#    c1:(false)
+#    ^rand[
+#        "Désolé, je ne peux pas chanter plus fort! je suis au maximum."
+#        "Je suis {déjà} au maximum, je ne peux pas chanter plus fort!"
+#        "Je ne peux pas chanter plus fort! Je suis {déjà} au maximum!"
+#        "Désolé, je suis déjà au maximum de mon volume!"
+#    ]
+    
+##rule: sing a bit louder#
+#u:^private(^exist(temp/song) ["chante un [peu poil] plus fort" "tu [peux pourrais] chanter un [peu poil] plus fort ?"] $amount=10)
+#^call(adjust_volume.increase_volume($amount))%sing_a_bit_louder
+#    c1:(true)
+#    ^gotoReactivate(again)
+    
+#    c1:(false)
+#    ^rand[
+#        "Désolé, je ne peux pas chanter plus fort! je suis au maximum."
+#        "Je suis {déjà} au maximum, je ne peux pas chanter plus fort!"
+#        "Je ne peux pas chanter plus fort! Je suis {déjà} au maximum!"
+#        "Désolé, je suis déjà au maximum de mon volume!"
+#    ]
+
+##rule: SING SOFTER #
+#u:^private(^exist(temp/song) ["chante moins fort" "tu [peux pourrais] chanter moins fort ?"] $amount=20)%sing_a_bit_softer
+#^call(adjust_volume.decrease_volume($amount))%sing_softer
+#    c1:(true)
+#    ^gotoReactivate(again)
+    
+#    c1:(false)
+#    ^rand[
+#        "Désolé, je ne peux pas chanter plus fort! je suis au maximum."
+#        "Je suis {déjà} au maximum, je ne peux pas chanter plus fort!"
+#        "Je ne peux pas chanter plus fort! Je suis {déjà} au maximum!"
+#        "Désolé, je suis déjà au maximum de mon volume!"
+#    ]     
+    
+##rule: sing a bit softer
+#u:^private(^exist(temp/song) ["chante un [peu poil] moins fort" "tu [peux pourrais] chanter un [peu poil] moins fort ?"] $amount=10)
+#^call(adjust_volume.decrease_volume($amount))
+#    c1:(true)
+#    ^gotoReactivate(again)
+    
+#    c1:(false)
+#    ^rand[
+#        "Désolé, je ne peux pas chanter plus fort! je suis au maximum."
+#        "Je suis {déjà} au maximum, je ne peux pas chanter plus fort!"
+#        "Je ne peux pas chanter plus fort! Je suis {déjà} au maximum!"
+#        "Désolé, je suis déjà au maximum de mon volume!"
+#    ]     
+    
+
+##rule: descope#
+#u:($empty)%descope
+#^empty
+
+
+#===========================#
+#==========recover==========#
+#===========================#
+recover:
+##rule: recover_song#
+#u:(chanson)%recover_song
+#Je suis pas forcément doué mais j'aime bien chanter. ^gotoReactivate(ask_for_song)
+
+##rule: recover_song_for#
+#u:(chante pour _*) %recover_song_for
+#Est-ce que tu veux que je chante quelque chose pour $1 ?
+#    #rule: recover_song_for1#
+#    u1:(~yes)
+#    ~output_ok ^gotoReactivate(play_random_song)
+    
+#    #rule: recover_song_for1#
+#    u1:(~no)
+#    Ah pardon. J'ai dû mal comprendre.
+
+#rule: recover_sing#
+u:([chante chanson])%recover_sing
+^gotoReactivate(ask_for_song)

@@ -1,0 +1,286 @@
+topic: ~dlg_sing()
+language: mnc
+
+include:lexicon_mnc.top
+
+
+#SUMMARY#
+#can you sing#
+#ask for song#
+#play random song#
+#sing marry has a little lamb #
+#sing ring around the rosie#
+#sing row row row your boat#
+#sing do re mi#
+#sing hello robots#
+#sing a b c#
+#praise#
+#user likes the songs#
+#user likes the songs 2#
+#blame#
+#can I teach you a song#
+#what do you like to sing#
+#teach me a song#
+
+#rule: can you sing #
+u:([
+    "{~you}[~can_you_request1 ~can_you_request2] {"~for {我们 我}"}~sing"　#(~can_you sing {"for [me us]"}?)
+    "{~you}[~can_you_request1 ~can_you_request2] ~sing {"~for {我们 我} 听"}" #(~can_you sing {"for [me us]"}?)
+]?)
+\style=joyful\
+^rand[
+    "我会唱歌, 但是会唱的曲目不多."#"My musical repertoire is a bit limited, but yes, I can sing."
+    "我不是个歌星, 但是是的,　我会唱歌."#"I'm not a superstar, but yes, I can sing."
+    "我虽然还没选上最佳歌手, 但是没问题, 我会唱歌."#"I'm haven't reached the top of the charts yet, but yes, I can sing."
+]
+^gotoReactivate(ask_for_song)
+
+#rule:ask for song#
+u:(^empty)%ask_for_song
+\style=joyful\
+你想让我唱歌吗?
+
+    #yes
+    u1:(~yes)
+    ^gotoReactivate(play_random_song)
+
+    #as you want#
+    u1:(~as_you_want)
+    ^gotoReactivate(play_random_song)
+
+    #no
+    u1:(~no)
+    \style=joyful\
+    ^rand~alright 我不唱!#^rand["Alright!" "OK!" "No problem!"] I will not sing.
+
+#rule:play random song#
+u:($empty)%play_random_song    
+^rand[
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_01.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_02.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_03.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_04.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_05.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_06.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_lyrics_01.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_lyrics_02.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_lyrics_03.ogg"))"
+]
+\pau=800\ ^rand["就这么多!" "目前就这些!"]
+
+#rule: sing ring around the rosie#
+u:([唱 "~i　~want ~hear" "[~can_you_request1 ~can_you_request2] 唱"]
+[
+    "Ring Around the Rosie"
+    "{编} 玫瑰花环"
+])%sing_rosie
+^rand~alright
+\pau=1000\
+^rand[
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_ono_cough_embarrased_01.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_ono_cough_embarrased_03.ogg"))"
+    "^empty"
+]
+^rand[
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_01.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_02.ogg"))"
+]
+\pau=800\ ^rand["就这么多!" "目前就这些!"]
+
+#rule: sing mary had a little lamb #
+u:([唱 "~i　~want ~hear" "[~can_you_request1 ~can_you_request2] 唱"]
+[
+    "玛丽有只小[羊羔 绵羊]"
+    "Mary [Has Had] a {Little} Lamb"
+])%sing_mary
+^rand~alright
+\pau=1000\
+^rand[
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_ono_cough_embarrased_01.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_ono_cough_embarrased_03.ogg"))"
+    "^empty"
+]
+^rand[
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_03.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_04.ogg"))"
+]
+\pau=800\ ^rand["就这么多!" "目前就这些!"]
+
+#rule: sing row row row your boat#
+u:([唱 "~i　~want ~hear" "[~can_you_request1 ~can_you_request2] 唱"]
+[
+    "Row {Row} {Row} [the Your Our a] Boat"
+    "划船曲"
+    "划你的小船"
+])%sing_row
+^rand~alright
+\pau=1000\
+^rand[
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_ono_cough_embarrased_01.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_ono_cough_embarrased_03.ogg"))"
+    "^empty"
+]
+^rand[
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_05.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_06.ogg"))"
+]
+\pau=800\ ^rand["就这么多!" "目前就这些!"]
+
+#rule: sing do re mi#
+u:([唱 "~i　~want ~hear" "[~can_you_request1 ~can_you_request2] 唱"]
+[
+    "Do-Re-Mi"
+    "抖如爱咪"
+    "哆来咪"
+])%sing_doremi
+^rand~alright
+\pau=1000\
+^rand[
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_ono_cough_embarrased_01.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_ono_cough_embarrased_03.ogg"))"
+    "^empty"
+]
+^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_lyrics_01.ogg"))
+\pau=800\ ^rand["就这么多!" "目前就这些!"]
+
+#rule: sing hello robots#
+u:([唱 "~i　~want ~hear" "[~can_you_request1 ~can_you_request2] 唱"]
+[
+    "[你好　Hello Hey] [Robots 机器人]"
+    "机器人　你好"
+])
+^rand~alright
+\pau=1000\
+^rand[
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_ono_cough_embarrased_01.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_ono_cough_embarrased_03.ogg"))"
+    "^empty"
+]
+^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_lyrics_02.ogg"))
+\pau=800\ ^rand["就这么多!" "目前就这些!"]
+
+#rule: sing a b c#
+u:([唱 "~i　~want ~hear" "[~can_you_request1 ~can_you_request2] 唱"]
+[
+    "字母歌"
+    "ABC歌"
+])%sing_abc
+^rand~alright
+\pau=1000\
+^rand[
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_ono_cough_embarrased_01.ogg"))"
+    "^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_ono_cough_embarrased_03.ogg"))"
+    "^empty"
+]
+^sCall(ALAudioPlayer.playFile("/home/nao/.local/share/PackageManager/apps/dialog_sing/sounds/enu_music_song_lyrics_03.ogg"))
+\pau=800\ ^rand["就这么多!" "目前就这些!"]
+
+#rule: you're a good singer#
+u:^private([
+    "["唱[歌 得]" ~voice] {"~very"} ~good_music_adj"#["you sing" "your voice"] is ~very ~good_music_adj
+    "你唱[歌 得][在调上　音准　节奏]{"~very"}~good_adj"#"you sing {"~very"} on [key tune]"
+    "你["唱[歌 得]像" "~able["~become" "去做"]" 是　像]~singer　$dlg_sing/singer=1"#"you ["sing like" are "can be"] a [star superstar popstar rockstar queen king]"
+    "bravo"
+    "{"~very"}[~good_music_adj ~talented "~good_adj ~singer"]"
+]!)
+\style=joyful\
+承蒙夸奖,不敢当! #"I feel flattered!""
+
+#rule: I like that song#
+u:^private("我~love")
+^rand~great_of_good_news
+
+#rule: it's a nice song#
+u:^private([
+    "{"~very"} ~good_music_adj ~song"
+    "~the_song {"~very"} ~good_music_adj"
+])
+\style=joyful\
+是呢, 我也很喜欢!#Ya, I like it too!
+
+#rule: you're a bad singer#
+u:^private([
+    "["唱[歌 得]" ~voice] {"~too"} ~bad_music_adj"#["you sing" "your voice"] is ~very ~good_music_adj
+    "你唱[歌 得][在调上　音准　节奏]{"~too"}~bad_adj"#"you sing {"~very"} on [key tune]"
+    "你["唱[歌 得]不像" "不~able~become" 不是　不像]~singer　$dlg_sing/singer=1"#"you ["sing like" are "can be"] a [star superstar popstar rockstar queen king]"
+    "{"~too"}[~bad_music_adj 没~talented "~bad_adj 歌手"]"
+])
+\style=joyful\
+^rand[
+    "我可能需要再练练"#"I just need some more practice!"
+    "我其实跳舞比唱歌好"#"I'm more of a dancer than a singer."
+    "但是我真的是用心在唱歌　啊"#"Oh, I really tried to put my heart into it."
+    "看来我成为超级歌星的梦想破灭了"#"Well, there go my dreams of becoming a singing superstar robot!"
+]
+
+#rule: can I teach you a song #
+u:(["我~want" "~can_i_request" "你~want　让我"]~teach 你[~sing "~another ~song"])#"[~can_i_request "would you like me to" "do you want me to"　"i want to teach you"] teach you ["a {new} song" "{some} {new other different} songs" "a [few "couple of"] {new other different} songs" "how to sing {"a song" "some songs" "a [few "couple of"] {new other different} songs"}"]?"
+\style=joyful\
+^rand [
+    "我很愿意, 但是我还不能只靠听就学会一首歌"#"I would really like that, but I still can't learn a song by just listening to it."
+    "我很想让你教我, 但是我还不能只靠听就学会一首歌"#"I would have loved that, but I still can't learn a song by just listening to it."
+    "我觉得这很酷, 但是我还不能只靠听就学会一首歌"#"That would be cool! But I don't know how to learn a song just by listening to it."
+    "谢谢你愿意教我, 但是我还不能只靠听就学会一首歌"#"Oh, that would be nice! Sadly, I can't learn songs by just listening to them yet."
+]
+
+#rule: what do you like to sing #
+u:([
+    "你~love　唱　~which_song"#"~what_is your favorite song to sing"
+    "~which_song 你~love 唱"#"which song is your favorite to sing"
+    "~song　你~love 唱~which_song"#"which song is your favorite to sing"
+    "你有最~love　 唱 ~song 吗"#"do you have a favorite song to sing"
+    "有没有一首~song, 你~very~love 唱"#"is there [an "a particular"] song {that} you like singing"
+]?)
+\style=joyful\
+^rand[
+    "我没有偏好,　所有我知道的歌,　我都喜欢!"#"I don't pick favorites, I like singing all the songs I know equally!"
+    "我没有偏好, 我就是爱唱歌!"#"I dont like one song more than another, I just like to sing!"
+    "我就是爱唱歌, 所有歌曲我都一样喜欢!"#"I just love singing so much! So I don't have any favorite songs."
+]
+
+    #I can teach you#
+    u1:([
+        "["我~want" "~can_i_request" "你~want　让我"　"我{来}"][~teach ~show_me] 你 {"~the_song"} ~lyrics"#"[~can_i_request "would you like me to" "do you want me to"　"i want to teach you"] teach you ["a {new} song" "{some} {new other different} songs" "a [few "couple of"] {new other different} songs" "how to sing {"a song" "some songs" "a [few "couple of"] {new other different} songs"}"]?"
+        "你~want_or_not ~learn {"~lyrics"} "
+    ])
+    \style=joyful\
+    我现在还学不了, 希望可以尽快吧# but for the moment I can't. Soon, I hope!
+
+        #why#
+        u2:(~why {不行　学不了}?)
+        \style=joyful\
+        ^rand[
+        "我的大脑不是这样运行的."#"My brain doesn't work that way yet."
+        "这是个很复杂的过程."#"Simply put... it's complicated!"
+        "现在　这个对我来说　有点难."#"That's just a little bit too hard for me right now."
+        ]
+        
+#rule: what do you like to sing#
+u:^private([
+    "你~love　~which_song"#"~what_is your favorite song"
+    "~which_song 你~love"#"which song is your favorite"
+    "~song　你~which_song"#"which song is your favorite"
+    "你有最~love　~song 吗"#"do you have a favorite song"
+    "有没有一首~song, 你~very~love"#"is there [an "a particular"] song {that} you like"
+]?)
+\style=joyful\
+我选不出最喜欢的,　所有我知道的歌,　我都一样喜欢!#I don't pick favorites! I like all the songs I know equally!
+
+        
+#rule: teach me a song #
+u:([
+    "{"~can_you_request1" "~can_you_request2"} ~teach ~i ~sing"#can you teach me to sing
+    "我~want [
+        "~learn ~sing" #i want to learn to sing
+        "让你~teach　我　~sing" # i want you to teach me to sing
+        ]"
+])
+\style=joyful\
+我来唱,你自己试着学 ^rand~ok_request ?#I can sing you a song and then you could try learning it by yourself. How does that sound?
+
+    u1:(~yes_for_sing)#["I'm listening" "I'm all ears" ~yes]
+    ^gotoReactivate(play_random_song)
+
+    u1:([~no])
+    \style=joyful\
+    好吧, 那我就不教你唱歌了#Okay, in that case I can't teach you any songs.
